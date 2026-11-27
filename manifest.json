@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
+  "slug": "fogo-e-agua-o-portal-da-matematica",
+  "title": "FOGO & ÁGUA: O Portal da Matemática",
+  "author": "Nicole",
+  "authorClass": "9B",
   "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
-  "version": "1.0.0",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["matemática", "multiplicação", "divisão", "plataforma", "cooperação"],
+  "description": "Guie as gotas de Fogo Vermelho e Água Azul por 10 fases em cavernas, castelos e laboratórios, desviando do elemento oposto e resolvendo contas de multiplicação e divisão para abrir a Porta Gigante.",
+  "instructions": "Use as Setas do teclado para mover e pular com o Fogo Vermelho e as teclas W, A, D para mover e pular com a Gota d'Água (ou toque nos botões da tela). Cada personagem só pode pisar na poça do seu próprio elemento. Leve os dois juntos até a Porta Gigante e acerte a conta em até 3 chances para avançar.",
+  "duration": "3 min",
+  "version": "1.1.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }

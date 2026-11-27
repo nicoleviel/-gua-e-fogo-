@@ -1,48 +1,96 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOGO &amp; ÁGUA: O Portal da Matemática</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-principal">
+    <!-- Barra superior com título chamativo e controles -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1 class="titulo-chamativo">
+          <span class="texto-fogo">FOGO</span> &amp; <span class="texto-agua">ÁGUA</span>: O Portal da Matemática
+        </h1>
+        <p id="subtitulo-cenario" class="subtitulo">Fase 1 de 10 • Caverna de Cristal</p>
       </div>
+      <div class="status-grupo">
+        <div class="placar-item" aria-label="Pontuação atual">
+          <span>Pontos:</span>
+          <strong id="valor-pontos">0</strong>
+        </div>
+        <div class="placar-item" aria-label="Tempo de jogo">
+          <span>Tempo:</span>
+          <strong id="valor-tempo">00:00</strong>
+        </div>
+        <button type="button" id="botao-tema" class="botao-secundario" aria-label="Alternar tema claro ou escuro">
+          Tema Escuro
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de aviso rápido -->
+    <div id="mensagem-status" class="barra-aviso" role="status" aria-live="polite">
+      Leve o Fogo (Setas) e a Água (W, A, D) juntos até a Porta Gigante! Cada um só pisa no seu elemento.
     </div>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Área onde o jogo é desenhado -->
+    <section class="area-canvas">
+      <canvas id="tela-jogo" width="800" height="420" aria-label="Área do jogo Fogo e Água"></canvas>
+
+      <!-- Janela de desafio matemático que abre ao chegar na porta gigante -->
+      <div id="modal-matematica" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-desafio">
+        <div class="modal-caixa">
+          <span id="badge-chances" class="badge-chances">Chances restantes: 3</span>
+          <h2 id="titulo-desafio">Porta Gigante Bloqueada!</h2>
+          <p id="texto-pergunta" class="pergunta-destaque">Quanto é 6 × 7?</p>
+          
+          <div id="opcoes-resposta" class="grade-opcoes">
+            <!-- Os botões de resposta serão criados pelo JavaScript -->
+          </div>
+
+          <p id="feedback-conta" class="feedback-conta" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Tela de vitória final ao completar as 10 fases -->
+      <div id="modal-vitoria" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-vitoria">
+        <div class="modal-caixa">
+          <h2 id="titulo-vitoria">Parabéns! Vocês venceram!</h2>
+          <p id="resumo-final" class="texto-resumo">
+            Fogo e Água superaram todas as 10 fases e venceram os desafios de Matemática!
+          </p>
+          <button type="button" id="botao-reiniciar" class="botao-principal">
+            Jogar Novamente
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles na tela para celular ou mouse (com botões grandes >= 44px) -->
+    <section class="controles-toque" aria-label="Controles na tela">
+      <div class="grupo-controle fogo-controle">
+        <span class="etiqueta-personagem">Fogo Vermelho (Setas)</span>
+        <div class="botoes-direcao">
+          <button type="button" class="btn-controle" data-personagem="fogo" data-acao="esquerda" aria-label="Mover Fogo para esquerda">◀</button>
+          <button type="button" class="btn-controle" data-personagem="fogo" data-acao="pular" aria-label="Pular com Fogo">▲ Pular</button>
+          <button type="button" class="btn-controle" data-personagem="fogo" data-acao="direita" aria-label="Mover Fogo para direita">▶</button>
+        </div>
+      </div>
+
+      <div class="grupo-controle agua-controle">
+        <span class="etiqueta-personagem">Gota d'Água (W A D)</span>
+        <div class="botoes-direcao">
+          <button type="button" class="btn-controle" data-personagem="agua" data-acao="esquerda" aria-label="Mover Água para esquerda">◀</button>
+          <button type="button" class="btn-controle" data-personagem="agua" data-acao="pular" aria-label="Pular com Água">▲ Pular</button>
+          <button type="button" class="btn-controle" data-personagem="agua" data-acao="direita" aria-label="Mover Água para direita">▶</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
